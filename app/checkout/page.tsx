@@ -168,7 +168,7 @@ function CheckoutPageContent() {
     const [savedAddresses, setSavedAddresses] = useState<import("@/config/api").Address[]>([]);
 
     // Payment
-    const [payMethod, setPayMethod] = useState<"paystack-mpesa" | "manual">("paystack-mpesa");
+    const [payMethod, setPayMethod] = useState<"paystack-mpesa" | "manual">("manual");
     const [copiedField, setCopiedField] = useState<string | null>(null);
     const [paystackCallbackPending, setPaystackCallbackPending] = useState(false);
     const paystackCallbackHandled = useRef(false);
@@ -527,10 +527,9 @@ function CheckoutPageContent() {
                             <div className="grid grid-cols-2 gap-1 p-1 bg-zinc-900 rounded-xl w-full max-w-md">
                                 <button
                                     type="button"
-                                    onClick={() => setPayMethod("paystack-mpesa")}
-                                    className={`px-3 py-2 rounded-lg text-xs font-bold transition-all ${
-                                        payMethod === "paystack-mpesa" ? "bg-zinc-800 text-white shadow-sm" : "text-zinc-400 hover:text-zinc-200"
-                                    }`}
+                                    disabled
+                                    title="Coming soon - temporarily unavailable"
+                                    className="px-3 py-2 rounded-lg text-xs font-bold transition-all text-zinc-600 cursor-not-allowed opacity-50"
                                 >
                                     PROMPT
                                 </button>
