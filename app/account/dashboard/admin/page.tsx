@@ -570,6 +570,7 @@ function Products() {
     const [formSubCat, setFormSubCat] = useState("");
     const [formSlug, setFormSlug] = useState("");
     const [formPrice, setFormPrice] = useState("");
+    const [formOriginalPrice, setFormOriginalPrice] = useState("");
     const [formStock, setFormStock] = useState("");
     const [formFiles, setFormFiles] = useState<FileList | null>(null);
     const [formActive, setFormActive] = useState(true);
@@ -622,13 +623,14 @@ function Products() {
     const resetForm = () => {
         setEditId(null); setFormName(""); setFormDesc(""); setFormCat(""); setFormSubCat(""); setFormSlug("");
         setFormPrice(""); setFormStock(""); setFormFiles(null);
-        setFormActive(true); setFormErr(""); setShowForm(false);
+        setFormActive(true); setFormErr(""); setFormOriginalPrice(""); setShowForm(false);
     };
 
     const openEdit = (p: import("@/config/api").Product) => {
         setEditId(p.id); setFormName(p.name); setFormDesc(p.description || ""); setFormCat(p.category);
         setFormSubCat(p.subcategory || "");
         setFormSlug(p.slug); setFormPrice(String(p.price));
+        setFormOriginalPrice(p.originalPrice ? String(p.originalPrice) : "");
         setFormStock(String(p.stock)); setFormActive(p.active);
         setFormErr(""); setShowForm(true);
     };
@@ -652,6 +654,7 @@ function Products() {
             }
             fd.append("slug", formSlug);
             fd.append("price", formPrice);
+            if (formOriginalPrice) fd.append("originalPrice", formOriginalPrice);
             fd.append("stock", formStock);
             fd.append("active", String(formActive));
             if (formFiles) {
@@ -771,6 +774,20 @@ function Products() {
                             <AdminField label="Slug (auto-generated)" value={formSlug} onChange={setFormSlug} placeholder="beddings" />
                             <AdminField label="Price (KES)" value={formPrice} onChange={setFormPrice} placeholder="4800" type="number" />
                             <AdminField label="Stock" value={formStock} onChange={setFormStock} placeholder="10" type="number" />
+                        </div>
+                        <div className="grid sm:grid-cols-2 gap-3">
+                            <AdminField
+                                label="Cancelled Price (KES) — Optional"
+                                value={formOriginalPrice}
+                                onChange={setFormOriginalPrice}
+                                placeholder="e.g. 6500 — shown crossed out above selling price"
+                                type="number"
+                            />
+                            <div className="flex items-end pb-0.5">
+                                <p className="text-[11px] text-zinc-500 leading-relaxed">
+                                    If set, this price appears crossed out next to the selling price, making the product look discounted. Leave blank for no strikethrough.
+                                </p>
+                            </div>
                         </div>
                         <div className="space-y-1.5">
                             <label className="text-xs font-semibold text-zinc-400 tracking-wide block">
