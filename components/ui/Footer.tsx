@@ -233,12 +233,12 @@ export function Footer() {
           <p className="flex items-center gap-1">
             <span>Built & maintained by</span>
             <a
-              href="https://omytechkenya.co.ke"
+              href="https://espysoftwares.com"
               target="_blank"
               rel="noopener noreferrer"
               className="font-bold text-[#C6A16A] hover:underline hover:text-[#b59059] transition-colors"
             >
-              OMYT3CH
+              Espy Softwares
             </a>
           </p>
 
